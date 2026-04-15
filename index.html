@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parichit Sharma — Application for Stellantis</title>
+<style>
+  :root {
+    --bg-white: #FFFFFF;
+    --bg-light: #F5F5F7;
+    --bg-dark: #1D1D1F;
+    --bg-black: #000000;
+    --text-primary-light: #1D1D1F;
+    --text-secondary-light: #6E6E73;
+    --text-primary-dark: #F5F5F7;
+    --text-secondary-dark: #A1A1A6;
+    --accent-blue: #0071E3;
+    --accent-blue-hover: #0077ED;
+    --accent-navy: #1D3557;
+    --accent-navy-light: #2B5797;
+    --accent-blue-soft: #5E9EFF;
+    --divider-light: rgba(0,0,0,0.1);
+    --divider-dark: rgba(255,255,255,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg-white);
+    color: var(--text-primary-light);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 48px;
+    z-index: 9999;
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    font-size: 14px;
+  }
+  .nav-brand {
+    font-weight: 600;
+    color: var(--text-primary-light);
+    letter-spacing: -0.01em;
+  }
+  .nav-brand span {
+    color: var(--accent-blue);
+    font-weight: 400;
+  }
+  .nav-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text-secondary-light);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent-blue); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--bg-black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 24px 80px;
+    text-align: center;
+  }
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 760px;
+  }
+  .hero-eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-blue-soft);
+    border: 1px solid rgba(94,158,255,0.35);
+    border-radius: 980px;
+    padding: 8px 20px;
+    display: inline-block;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: 64px;
+    font-weight: 700;
+    color: var(--text-primary-dark);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin-bottom: 20px;
+  }
+  .hero h1 .text-blue { color: var(--accent-blue-soft); }
+  .hero-subtitle {
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--text-secondary-dark);
+    line-height: 1.45;
+    max-width: 580px;
+    margin-bottom: 40px;
+  }
+  .cta-group {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .cta-button {
+    display: inline-block;
+    background: var(--accent-blue);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 980px;
+    font-size: 17px;
+    font-weight: 400;
+    text-decoration: none;
+    transition: background 0.3s ease;
+    cursor: pointer;
+  }
+  .cta-button:hover { background: var(--accent-blue-hover); }
+  .cta-link {
+    color: var(--accent-blue-soft);
+    font-size: 17px;
+    text-decoration: none;
+  }
+  .cta-link:hover { text-decoration: underline; }
+
+  /* SECTIONS */
+  section {
+    padding: 100px 24px;
+  }
+  .section-inner {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .section-eyebrow {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .light-section .section-eyebrow { color: var(--accent-navy); }
+  .dark-section .section-eyebrow { color: #86868B; }
+
+  .section-heading {
+    font-size: 44px;
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .light-section .section-heading { color: var(--text-primary-light); }
+  .dark-section .section-heading { color: var(--text-primary-dark); }
+
+  .text-blue-light { color: var(--accent-navy-light); }
+  .text-blue-dark { color: var(--accent-blue-soft); }
+
+  .section-subheading {
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1.38;
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .light-section .section-subheading { color: var(--text-secondary-light); }
+  .dark-section .section-subheading { color: var(--text-secondary-dark); }
+
+  .light-section { background: var(--bg-light); }
+  .white-section { background: var(--bg-white); }
+  .dark-section { background: var(--bg-dark); }
+  .black-section { background: var(--bg-black); }
+
+  /* FEATURE GRID */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .feature-card {
+    border-radius: 18px;
+    padding: 36px 32px;
+  }
+  .light-section .feature-card { background: var(--bg-white); }
+  .white-section .feature-card { background: var(--bg-light); }
+  .dark-section .feature-card { background: rgba(255,255,255,0.06); }
+  .black-section .feature-card { background: rgba(255,255,255,0.06); }
+
+  .card-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .label-intel {
+    background: rgba(43,87,151,0.1);
+    color: var(--accent-navy-light);
+  }
+  .label-intel-dark {
+    background: rgba(94,158,255,0.15);
+    color: var(--accent-blue-soft);
+  }
+  .label-signal {
+    background: rgba(0,113,227,0.1);
+    color: var(--accent-blue);
+  }
+  .label-signal-dark {
+    background: rgba(0,113,227,0.2);
+    color: #5AC8FA;
+  }
+  .label-comp {
+    background: rgba(255,149,0,0.1);
+    color: #E08600;
+  }
+  .label-comp-dark {
+    background: rgba(255,149,0,0.15);
+    color: #FFB340;
+  }
+  .card-heading {
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.24;
+    letter-spacing: -0.005em;
+    margin-bottom: 10px;
+  }
+  .light-section .card-heading,
+  .white-section .card-heading { color: var(--text-primary-light); }
+  .dark-section .card-heading,
+  .black-section .card-heading { color: var(--text-primary-dark); }
+
+  .card-body {
+    font-size: 16px;
+    line-height: 1.58;
+  }
+  .light-section .card-body,
+  .white-section .card-body { color: var(--text-secondary-light); }
+  .dark-section .card-body,
+  .black-section .card-body { color: var(--text-secondary-dark); }
+
+  /* FIT TABLE */
+  .fit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 48px;
+  }
+  .fit-item {
+    border-radius: 14px;
+    padding: 28px 28px;
+    background: rgba(255,255,255,0.06);
+  }
+  .fit-role {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-blue-soft);
+    margin-bottom: 8px;
+  }
+  .fit-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary-dark);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .fit-proof {
+    font-size: 15px;
+    color: var(--text-secondary-dark);
+    line-height: 1.5;
+  }
+  .fit-metric {
+    font-size: 13px;
+    color: var(--accent-blue-soft);
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  /* 90 DAYS */
+  .moves-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .move-card {
+    background: rgba(255,255,255,0.06);
+    border-radius: 18px;
+    padding: 36px 28px;
+  }
+  .move-number {
+    font-size: 48px;
+    font-weight: 700;
+    color: rgba(94,158,255,0.2);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .move-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary-dark);
+    margin-bottom: 8px;
+  }
+  .move-insight {
+    font-size: 14px;
+    color: var(--accent-blue-soft);
+    margin-bottom: 12px;
+    font-style: italic;
+    line-height: 1.4;
+  }
+  .move-action {
+    font-size: 15px;
+    color: var(--text-secondary-dark);
+    line-height: 1.55;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    margin-top: 48px;
+  }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 32px;
+    padding: 32px 0;
+    border-top: 1px solid var(--divider-light);
+  }
+  .timeline-date {
+    color: var(--text-secondary-light);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding-top: 4px;
+  }
+  .timeline-content h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary-light);
+    margin-bottom: 4px;
+  }
+  .timeline-content .company {
+    font-size: 14px;
+    color: var(--accent-navy-light);
+    font-weight: 500;
+    margin-bottom: 10px;
+    letter-spacing: 0.02em;
+  }
+  .timeline-content p {
+    color: var(--text-secondary-light);
+    font-size: 16px;
+    line-height: 1.58;
+  }
+
+  /* STAT ROW */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 56px;
+    text-align: center;
+  }
+  .stat-number {
+    font-size: 52px;
+    font-weight: 700;
+    color: var(--text-primary-dark);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 15px;
+    color: var(--text-secondary-dark);
+    line-height: 1.4;
+  }
+
+  /* COMPETITOR TABLE */
+  .comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 48px;
+    font-size: 15px;
+  }
+  .comp-table th {
+    text-align: left;
+    padding: 12px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--divider-light);
+    color: var(--text-secondary-light);
+  }
+  .comp-table td {
+    padding: 16px 16px;
+    border-bottom: 1px solid var(--divider-light);
+    color: var(--text-secondary-light);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .comp-table td:first-child {
+    font-weight: 600;
+    color: var(--text-primary-light);
+  }
+  .comp-table tr:last-child td { border-bottom: none; }
+  .comp-table tr:hover td { background: rgba(0,0,0,0.02); }
+
+  /* CTA SECTION */
+  .cta-section {
+    background: var(--bg-black);
+    padding: 100px 24px;
+    text-align: center;
+  }
+  .cta-section h2 {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--text-primary-dark);
+    letter-spacing: -0.015em;
+    margin-bottom: 16px;
+  }
+  .cta-section p {
+    font-size: 19px;
+    color: var(--text-secondary-dark);
+    margin-bottom: 40px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+  }
+  .contact-detail {
+    font-size: 15px;
+    color: var(--text-secondary-dark);
+    margin-top: 32px;
+  }
+  .contact-detail a {
+    color: var(--accent-blue-soft);
+    text-decoration: none;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 734px) {
+    .hero h1 { font-size: 36px; }
+    .section-heading { font-size: 30px; }
+    section { padding: 64px 20px; }
+    .feature-grid { grid-template-columns: 1fr; }
+    .fit-grid { grid-template-columns: 1fr; }
+    .moves-grid { grid-template-columns: 1fr; }
+    .stat-row { grid-template-columns: 1fr; gap: 24px; }
+    .timeline-item { grid-template-columns: 1fr; gap: 4px; }
+    .comp-table { font-size: 13px; }
+    .nav-links { display: none; }
+    .cta-section h2 { font-size: 32px; }
+  }
+  @media (min-width: 735px) and (max-width: 1068px) {
+    .hero h1 { font-size: 48px; }
+    .section-heading { font-size: 36px; }
+    .moves-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Parichit Sharma <span>· Application for Stellantis</span></div>
+  <ul class="nav-links">
+    <li><a href="#fit">The Fit</a></li>
+    <li><a href="#moves">90-Day Plan</a></li>
+    <li><a href="#background">Background</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Job Application — Junior GTM Specialist · Stellantis · France</div>
+    <h1>Built for <span class="text-blue">Digital Aftermarket</span> GTM.</h1>
+    <p class="hero-subtitle">I've already run this playbook — digital catalogues, BI tools, European distributors, national sales companies. The industry is new. The model isn't.</p>
+    <div class="cta-group">
+      <a href="#fit" class="cta-button">See the Fit</a>
+      <a href="#contact" class="cta-link">Get in Touch ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT I KNOW ABOUT YOUR BUSINESS -->
+<section class="light-section" id="business">
+  <div class="section-inner">
+    <div class="section-eyebrow">Company Intelligence</div>
+    <h2 class="section-heading">What I know about <span class="text-blue-light">your business</span>.</h2>
+    <p class="section-subheading">Four signals from Stellantis' aftermarket direction — and what each one means for this role.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="card-label label-intel">Market Intel</span>
+        <h3 class="card-heading">Eurorepar is the growth engine in IAM.</h3>
+        <p class="card-body">Present in 100+ countries, Eurorepar is Stellantis' multi-brand parts range targeting the independent aftermarket. The real challenge isn't availability — it's adoption of the digital tools that sit on top of it.</p>
+      </div>
+      <div class="feature-card">
+        <span class="card-label label-signal">Growth Signal</span>
+        <h3 class="card-heading">Digital catalogues are only as good as their adoption rates.</h3>
+        <p class="card-body">Rolling out a digital catalogue across European markets is phase one. Getting distributors and repairers to actually use it — consistently, from identification to quotation — is where GTM work begins, not ends.</p>
+      </div>
+      <div class="feature-card">
+        <span class="card-label label-intel">Market Intel</span>
+        <h3 class="card-heading">The IAM faces a structural shift. BEVs complicate parts ID.</h3>
+        <p class="card-body">As vehicle complexity grows with electrification, accurate parts identification becomes harder and more critical. BI tools that help repairers navigate this are a competitive advantage, not a nice-to-have.</p>
+      </div>
+      <div class="feature-card">
+        <span class="card-label label-signal">Growth Signal</span>
+        <h3 class="card-heading">Market maturity varies sharply across "Enlarge Europe".</h3>
+        <p class="card-body">IAM penetration exceeds 70% in Poland while the Nordics lean heavily toward authorized repairers. GTM plans that ignore this variation get average results across the board — this role needs someone who adapts by market, not by template.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY I'M BUILT FOR THIS -->
+<section class="dark-section" id="fit">
+  <div class="section-inner">
+    <div class="section-eyebrow">Candidate Fit</div>
+    <h2 class="section-heading">Why I'm built for this.</h2>
+    <p class="section-subheading">Five direct matches between what the role requires and what I've already done.</p>
+    <div class="fit-grid">
+      <div class="fit-item">
+        <div class="fit-role">The role asks for</div>
+        <div class="fit-title">GTM rollout of digital tools across European markets</div>
+        <div class="fit-proof">At Global Blue, I supported the rollout of digital catalogue and shopper intelligence tools across 30+ enterprise retail partners in 6 European markets — working with national sales companies and regional distributors as the direct counterpart.</div>
+        <div class="fit-metric">↑ €250K incremental revenue · +24.6% ROI</div>
+      </div>
+      <div class="fit-item">
+        <div class="fit-role">The role asks for</div>
+        <div class="fit-title">Training and knowledge sharing with distributors</div>
+        <div class="fit-proof">Delivered training sessions on Global Blue's digital catalogue and BI tools across EMEA — same stakeholder structure (national sales companies, regional partners) as this role.</div>
+        <div class="fit-metric">+16% partner activation rate</div>
+      </div>
+      <div class="fit-item">
+        <div class="fit-role">The role asks for</div>
+        <div class="fit-title">KPI monitoring and corrective actions with local teams</div>
+        <div class="fit-proof">Built 15 BI dashboards at Global Blue tracking usage and adoption KPIs across European markets, then shared structured data insights with Sales and regional teams to drive corrections with local partners.</div>
+        <div class="fit-metric">15 dashboards · 6 European markets</div>
+      </div>
+      <div class="fit-item">
+        <div class="fit-role">The role asks for</div>
+        <div class="fit-title">Structured feedback collection from markets and users</div>
+        <div class="fit-proof">At Upfluence, I ran a systematic feedback loop collecting input from enterprise clients and market users, then collaborated with Product and Data teams to prioritize improvements — contributing to 7 feature updates.</div>
+        <div class="fit-metric">+12% engagement uplift · 68 clients</div>
+      </div>
+      <div class="fit-item">
+        <div class="fit-role">The role asks for</div>
+        <div class="fit-title">Adapting GTM actions to different market maturity levels</div>
+        <div class="fit-proof">At ARTH, I ran GTM campaigns across 11 markets in 11 months with varying maturity levels, distribution structures, and partner types. Adapting the same product to different contexts is where I'm comfortable.</div>
+        <div class="fit-metric">11 markets · 11 months · 200 sq. km reach</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE LANDSCAPE -->
+<section class="white-section" id="landscape">
+  <div class="section-inner">
+    <div class="section-eyebrow">Market Landscape</div>
+    <h2 class="section-heading">The landscape you're playing in.</h2>
+    <p class="section-subheading">The European IAM is at an inflection point. Understanding where competitors are moving matters for how GTM tools get positioned.</p>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Player</th>
+          <th>What They Do</th>
+          <th>Relevant Signal for Stellantis</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>TecDoc / Solera</td>
+          <td>Standard data platform for parts identification across IAM Europe</td>
+          <td>The industry benchmark for catalogue UX. Stellantis' digital tools need to match or exceed this experience to drive adoption over TecDoc-native workflows.</td>
+        </tr>
+        <tr>
+          <td>LKQ / Autodoc</td>
+          <td>Large-scale parts distribution and ecommerce for IAM</td>
+          <td>They compete on price and breadth. Stellantis competes on data precision and OEM-grade parts quality — the GTM narrative needs to lean into this differentiation clearly at workshop level.</td>
+        </tr>
+        <tr>
+          <td>Bosch Automotive Aftermarket</td>
+          <td>Parts + diagnostics tools + training for independent repairers</td>
+          <td>Strong at bundling hardware and software. Stellantis' advantage is brand fleet specificity — the catalogue depth for Peugeot, Fiat, Opel is unmatched by a generalist.</td>
+        </tr>
+        <tr>
+          <td>Amazon Automotive (EU)</td>
+          <td>eCommerce for aftermarket parts, including OEM partnerships</td>
+          <td>Stellantis already partnered with Amazon for parts in 2023. The question is how that integrates with the B2B catalogue tools — a gap worth understanding for this role.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 90 DAYS -->
+<section class="dark-section" id="moves">
+  <div class="section-inner">
+    <div class="section-eyebrow">90-Day Plan</div>
+    <h2 class="section-heading">Three moves I'd explore <span class="text-blue-dark">early on</span>.</h2>
+    <p class="section-subheading">These are hypotheses, not promises. Based on public signals and structural patterns — ready to pressure-test from day one.</p>
+    <div class="moves-grid">
+      <div class="move-card">
+        <div class="move-number">01</div>
+        <div class="move-title">Map adoption by market maturity, not geography.</div>
+        <div class="move-insight">"Markets in Enlarge Europe aren't uniform. Treating them as one GTM surface produces average results everywhere."</div>
+        <div class="move-action">Audit current catalogue adoption rates across markets. Identify 2–3 where low adoption has a clear, solvable root cause (training gap vs. UX issue vs. distributor misalignment). Build a corrective plan for those first.</div>
+      </div>
+      <div class="move-card">
+        <div class="move-number">02</div>
+        <div class="move-title">Build one reusable training module that local teams can adapt.</div>
+        <div class="move-insight">"Bespoke training for every market doesn't scale. A core module with local-flex layers does."</div>
+        <div class="move-action">Create a foundational training package for the digital catalogue and BI tools — designed so national sales companies can adapt it locally without losing the core message or KPI framing.</div>
+      </div>
+      <div class="move-card">
+        <div class="move-number">03</div>
+        <div class="move-title">Structure the feedback loop from repairers to Product.</div>
+        <div class="move-insight">"Data quality and UX gaps get found at workshop level first. The question is whether those signals reach Product fast enough to act on."</div>
+        <div class="move-action">Set up a lightweight but consistent feedback collection process from distributors and repairers — with clear tagging (data gap / UX issue / training need) so Product and Data teams can prioritize without noise.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BACKGROUND -->
+<section class="light-section" id="background">
+  <div class="section-inner">
+    <div class="section-eyebrow">Background</div>
+    <h2 class="section-heading">A quick look at where I've been.</h2>
+    <p class="section-subheading">MSc from Grenoble École de Management. Fully authorized to work in France. Based in Paris.</p>
+
+    <div class="stat-row" style="margin-bottom: 56px;">
+      <div>
+        <div class="stat-number" style="color: var(--text-primary-light);">6</div>
+        <div class="stat-label" style="color: var(--text-secondary-light);">European markets covered at Global Blue</div>
+      </div>
+      <div>
+        <div class="stat-number" style="color: var(--text-primary-light);">11</div>
+        <div class="stat-label" style="color: var(--text-secondary-light);">Markets reached in 11 months at ARTH</div>
+      </div>
+      <div>
+        <div class="stat-number" style="color: var(--text-primary-light);">73</div>
+        <div class="stat-label" style="color: var(--text-secondary-light);">Enterprise clients on Upfluence GTM launches</div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">Oct 2025 – Present</div>
+        <div class="timeline-content">
+          <h3>Growth & GTM Strategy Consultant</h3>
+          <div class="company">Emergence Software · Paris, France</div>
+          <p>Built centralized BI dashboards tracking 8 adoption KPIs across 4 digital channels, reducing manual reporting time by 46%. Developed 4 reusable GTM playbooks cutting launch preparation from 5+ days to under 3 days.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Feb – May 2025</div>
+        <div class="timeline-content">
+          <h3>Associate Digital Marketing Manager</h3>
+          <div class="company">Global Blue · Paris, France</div>
+          <p>GTM rollout of digital tools across 30+ enterprise retail partners in 6 European markets. Training delivery for national sales companies across EMEA. Built 15 BI dashboards monitoring adoption KPIs across European markets. €250K incremental revenue (+24.6% ROI). +16% partner activation.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Mar – Oct 2024</div>
+        <div class="timeline-content">
+          <h3>Associate Product Marketing Manager</h3>
+          <div class="company">Upfluence · Lyon, France</div>
+          <p>GTM execution for 23 digital product features across European and APAC markets with 73 enterprise clients. Structured feedback from clients contributed to 7 product updates and +12% engagement uplift across 68 clients. +11.2% activation, -6% churn, +4.3% CSAT.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2022 – 2025</div>
+        <div class="timeline-content">
+          <h3>MSc Marketing Management</h3>
+          <div class="company">Grenoble École de Management · France</div>
+          <p>Courses in Digital Marketing, Market Intelligence, SEO, CRM, and Brand Communication. Authorized to work in France.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Apr 2019 – Feb 2023</div>
+        <div class="timeline-content">
+          <h3>Product & Growth Marketing Manager</h3>
+          <div class="company">ARTH · New Delhi, India</div>
+          <p>GTM campaigns across 11 markets in 11 months, adapting strategy to different market maturity levels, local business models, and distribution structures. Expanded brand presence to 200 sq. km.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <h2>Let's talk.</h2>
+  <p>Happy to walk through any of this in more detail — or answer questions about how the Global Blue work maps to this role specifically.</p>
+  <div class="cta-group" id="cta-buttons">
+    <!-- email assembled via JS to survive Cloudflare obfuscation -->
+  </div>
+  <div class="contact-detail">
+    <a href="https://linkedin.com/in/parichit" target="_blank">linkedin.com/in/parichit</a>
+    &nbsp;·&nbsp;
+    +33 7 52 98 35 75
+    &nbsp;·&nbsp;
+    Paris, France
+  </div>
+</section>
+
+<script>
+  // mailto assembled at runtime to survive Cloudflare email obfuscation
+  (function() {
+    var u = 'sparichit6';
+    var d = 'gmail.com';
+    var addr = u + '@' + d;
+    var btn = document.createElement('a');
+    btn.href = 'mailto:' + addr;
+    btn.className = 'cta-button';
+    btn.textContent = 'Email Me';
+    document.getElementById('cta-buttons').appendChild(btn);
+
+    var lnk = document.createElement('a');
+    lnk.href = 'https://linkedin.com/in/parichit';
+    lnk.className = 'cta-link';
+    lnk.textContent = 'LinkedIn Profile →';
+    lnk.target = '_blank';
+    document.getElementById('cta-buttons').appendChild(lnk);
+  })();
+</script>
+
+</body>
+</html>
